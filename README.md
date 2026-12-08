@@ -17,3 +17,9 @@ A simple Streamlit app template for you to modify!
    ```
    $ streamlit run streamlit_app.py
    ```
+
+### Login page (React + WebGL)
+
+`login-page/` holds a standalone React login page with an animated WebGL background
+(domain-warped FBM fluid behind 12 reeded-glass strips). See
+[`login-page/README.md`](login-page/README.md).

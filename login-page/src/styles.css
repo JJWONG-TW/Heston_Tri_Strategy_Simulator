@@ -1,0 +1,231 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0a2150;
+  color: #fff;
+  font-family:
+    'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  position: relative;
+  z-index: 1; /* above the fixed background */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3vw, 40px);
+}
+
+/* ---- Logo (top-left) --------------------------------------------------- */
+.page__header {
+  display: flex;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.brand__mark {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand__text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.brand__text strong {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.brand__text span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+/* ---- Login card ---------------------------------------------------------- */
+.page__main {
+  display: grid;
+  place-items: center;
+  padding: 32px 0;
+}
+
+.card {
+  width: min(400px, 100%);
+  padding: 36px 32px 28px;
+  border-radius: 20px;
+  background: rgba(3, 10, 32, 0.58);
+  border: 1px solid rgba(160, 200, 255, 0.14);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 4, 20, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px) saturate(115%);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+}
+
+.card__title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.card__subtitle {
+  margin: 0 0 28px;
+  font-size: 14px;
+  color: rgba(225, 236, 255, 0.72);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.field__label {
+  font-size: 13px;
+  color: rgba(225, 236, 255, 0.85);
+}
+
+.field input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(160, 200, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.field input::placeholder {
+  color: rgba(200, 220, 255, 0.38);
+}
+
+.field input:focus-visible {
+  border-color: #5b9cff;
+  box-shadow: 0 0 0 3px rgba(70, 140, 255, 0.3);
+}
+
+.card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 24px;
+  font-size: 13px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(225, 236, 255, 0.85);
+}
+
+.check input {
+  accent-color: #3d7dff;
+}
+
+.link {
+  color: #9cc4ff;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+
+.button {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #3f82ff, #2a62e8);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -8px rgba(40, 100, 255, 0.6);
+  transition: filter 150ms;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button:focus-visible {
+  outline: 2px solid #9cc4ff;
+  outline-offset: 2px;
+}
+
+.card__foot {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(225, 236, 255, 0.7);
+}
+
+/* ---- Bottom copy ----------------------------------------------------------- */
+.page__footer {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.legal {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(225, 236, 255, 0.72);
+}
+
+.legal a {
+  text-decoration: none;
+}
+
+.legal a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
